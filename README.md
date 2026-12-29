@@ -8,7 +8,7 @@ NestStay là dự án trợ lý AI giúp khách tìm nơi lưu trú theo thời 
 
 | Bạn muốn tìm hiểu | Bắt đầu từ |
 | --- | --- |
-| Phạm vi và tiêu chí nghiệm thu của 10 yêu cầu | [Đặc tả sản phẩm](docs/README.md) |
+| Phạm vi và tiêu chí nghiệm thu của 9 yêu cầu | [Đặc tả sản phẩm](docs/README.md) |
 | Cách tổ chức repo và hướng dẫn cho AI | [Cấu trúc repo](ARCHITECTURE.md) · [AGENTS.md](AGENTS.md) |
 | Cách phát triển và kiểm tra một tính năng | [Quy trình](playbooks/README.md) · [Tình huống đánh giá](evals/README.md) |
 | Đề xuất ban đầu và tài liệu tham khảo | [Danh mục nguồn](sources/README.md) |
@@ -48,12 +48,6 @@ Trợ lý phân biệt hai nguồn thông tin khi giải đáp thắc mắc củ
 
 - **Quy định lưu trú** gồm giấy tờ và thủ tục áp dụng cho từng trường hợp, chẳng hạn khách Việt Nam, khách nước ngoài hoặc trẻ em chưa có thẻ căn cước đi cùng người thân.
 - **Chính sách của từng cơ sở** gồm giờ nhận và trả phòng, điều kiện nhận phòng sớm, phụ thu trẻ em và quy định về thú cưng.
-
-### 5. Lên lịch trình quanh nơi ở
-
-Sau khi khách chọn được phòng, NestStay lấy nơi ở làm điểm xuất phát để gợi ý địa điểm ăn uống và tham quan theo thời gian, phạm vi di chuyển và nhu cầu của đoàn.
-
-> Gia đình tôi có người lớn tuổi, ở khách sạn này hai ngày một đêm. Hãy gợi ý lịch trình ăn uống và tham quan trong bán kính 3 km.
 
 ## Hướng mở rộng cho cơ sở lưu trú
 
