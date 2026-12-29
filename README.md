@@ -1,6 +1,6 @@
 ﻿# NestStay
 
-NestStay là dự án trợ lý AI giúp khách tìm nơi ở, so sánh các lựa chọn và chuẩn bị cho kỳ lưu trú. Trọng tâm của dự án là giúp khách biết **tổng số tiền phải trả sau thuế, phí** và hiểu rõ quyền lợi đi kèm trước khi đặt phòng.
+NestStay là dự án trợ lý AI giúp khách tìm nơi lưu trú theo thời gian thực, so sánh các nơi lưu trú dựa trên yêu cầu của người dùng, cung cấp các thông tin về nơi lưu trú một cách chân thực và chính xác. 
 
 > **Trạng thái dự án** — Repo hiện có tài liệu đề xuất và chưa có mã nguồn ứng dụng. Các chức năng dưới đây là phạm vi dự kiến theo Phương án 1.
 
