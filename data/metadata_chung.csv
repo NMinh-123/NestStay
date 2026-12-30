@@ -1,0 +1,54 @@
+field,group,source_primary,required,storage_tier,in_vector_metadata,meaning,format_or_unit
+id,identity,Derived,core,sql_core,false,Mã định danh duy nhất của cơ sở lưu trú trong bảng chuẩn hóa,Số nguyên hoặc UUID
+liteapi_hotel_id,identity,LiteAPI,core,sql_core,true,Mã định danh cơ sở lưu trú trên LiteAPI (khóa liên kết giá và đánh giá; map sang hotel_id ở Vector DB),Văn bản (ví dụ lp2157ea)
+name,identity,LiteAPI,core,sql_core,optional_display,Tên cơ sở lưu trú (có thể lược bỏ ở Vector DB vì đã join được từ SQL qua hotel_id),Văn bản
+type,identity,Derived / Booking,core,sql_core,true,Loại hình lưu trú đã chuẩn hóa,Khách sạn | Nhà nghỉ / Hostel | Homestay / Căn hộ | Khác
+stars,identity,LiteAPI,core,sql_core,true,Hạng sao chính thức (0 là chưa xếp hạng),Số nguyên (0–5)
+district,location,Derived / Booking,core,sql_core,true,Quận hoặc khu vực tại Hà Nội để lọc theo khu vực,Văn bản (ví dụ Hoàn Kiếm; Ba Đình)
+address,location,LiteAPI,core,sql_core,optional_display,Địa chỉ công khai của cơ sở lưu trú (có thể lược bỏ ở Vector DB vì đã join được từ SQL qua hotel_id),Văn bản
+latitude,location,LiteAPI (fallback OSM),core,sql_core,false,Vĩ độ vị trí cơ sở lưu trú,Độ thập phân (WGS84)
+longitude,location,LiteAPI (fallback OSM),core,sql_core,false,Kinh độ vị trí cơ sở lưu trú,Độ thập phân (WGS84)
+airport_distance_km,location,Derived / Booking,optional,sql_extra_jsonb,false,Khoảng cách ước tính đến sân bay Nội Bài,Số thực (km)
+google_maps_search_url,location,Derived,core,sql_core,false,Liên kết tìm kiếm nhanh cơ sở trên Google Maps để đối chiếu,URL
+price_status,pricing,Pipeline / LiteAPI,core,sql_core,false,Trạng thái xác nhận giá của cơ sở cho kỳ tra cứu,quoted | unavailable | not_found
+price_basis,pricing,Pipeline / LiteAPI,core,sql_core,false,Cho biết giá niêm yết trực tiếp theo đêm hay bình quân từ tổng kỳ nghỉ nhiều đêm,per_night | average_per_night_from_stay_total
+price_stay_dates,pricing,LiteAPI,core,sql_core,optional_display,Khoảng ngày nhận–trả phòng thống nhất cho toàn bộ tập dữ liệu (có thể lược bỏ ở Vector DB vì đã join được từ SQL qua hotel_id),YYYY-MM-DD đến YYYY-MM-DD
+price_occupancy,pricing,LiteAPI,core,sql_core,optional_display,Cấu hình số khách và số phòng thống nhất khi tra giá (có thể lược bỏ ở Vector DB vì đã join được từ SQL qua hotel_id),Văn bản (2 người lớn; 0 trẻ em; 1 phòng)
+price_currency,pricing,LiteAPI,core,sql_core,false,Đơn vị tiền tệ niêm yết,Mã ISO 4217 (VND)
+price_min_base_per_night,pricing,LiteAPI,core,sql_core,false,Giá phòng thấp nhất mỗi đêm từ retailRate.total (chưa cộng phí included=false),Số nguyên (VND/đêm); để trống nếu chưa có giá
+price_excluded_fees_per_night,pricing,LiteAPI,core,sql_core,false,Tổng thuế/phí có included=false quy đổi theo mỗi đêm,Số nguyên (VND/đêm)
+price_min_all_in_per_night,pricing,Derived (LiteAPI),core,sql_core,true,Giá thấp nhất mỗi đêm đã cộng đủ phí included=false (map sang price_min_all_in ở Vector DB),Số nguyên (VND/đêm); để trống nếu chưa có giá
+price_taxes_included,pricing,LiteAPI,core,sql_core,false,Giá niêm yết gốc đã bao gồm toàn bộ thuế/phí hay chưa,true | false | trống
+price_room_type,pricing,LiteAPI,core,sql_core,false,Tên hạng phòng ứng với mức giá thấp nhất,Văn bản
+price_board,pricing,LiteAPI,core,sql_core,false,Chế độ bữa ăn đi kèm mức giá thấp nhất,Văn bản (Room Only; Breakfast Included...)
+price_refundable,pricing,LiteAPI,core,sql_core,true,Chính sách hoàn/hủy của mức giá thấp nhất (map sang refundable ở Vector DB),RFN | NRFN | trống
+price_offer_count,pricing,LiteAPI,core,sql_core,false,Tổng số lựa chọn gói giá API trả về cho cơ sở,Số nguyên
+is_budget_le_1m2,pricing,Derived,core,sql_core,false,Cờ đánh dấu phân khúc giá <= 1.200.000 VND/đêm (phục vụ US 1.1),true | false
+price_fx_rate_to_vnd,pricing,FX source (optional),optional,sql_extra_jsonb,false,Tỷ giá quy đổi từ price_currency sang VND khi ghép nguồn ngoại tệ (1 nếu gốc là VND),Số thực
+price_source,pricing,Quote source (optional),optional,sql_extra_jsonb,false,Tên nguồn cung cấp giá khi mở rộng đa nguồn (mặc định LiteAPI),Văn bản (LiteAPI; Booking.com; Expedia...)
+rating_source_score,rating_review,LiteAPI / Booking,core,sql_core,false,Điểm đánh giá tổng hợp theo nguồn chính,Điểm số (thang 10)
+rating_source_count,rating_review,LiteAPI / Booking,core,sql_core,false,Tổng số lượt đánh giá nguồn chính ghi nhận,Số nguyên
+review_sample_fetched,rating_review,LiteAPI,core,sql_core,false,Số đánh giá gốc đã tải về (đã xóa trường name để bảo vệ dữ liệu cá nhân),Số nguyên
+review_text_dedup_count,rating_review,Derived (LiteAPI),core,sql_core,false,Số đánh giá có nội dung chữ sau khi khử trùng lặp,Số nguyên
+review_avg_score_calc,rating_review,Derived (LiteAPI),core,sql_core,false,Điểm trung bình tính lại từ mảng averageScore của review gốc để kiểm chứng điểm ảo (0 hoặc 10),Điểm số (thang 10)
+cleanliness_score,rating_review,Booking (optional),optional,sql_extra_jsonb,false,Điểm sạch sẽ theo từng khía cạnh (nếu có nguồn bổ sung),Điểm số (thang 10)
+comfort_score,rating_review,Booking (optional),optional,sql_extra_jsonb,false,Điểm thoải mái (nếu có nguồn bổ sung),Điểm số (thang 10)
+value_score,rating_review,Booking (optional),optional,sql_extra_jsonb,false,Điểm đáng tiền (nếu có nguồn bổ sung),Điểm số (thang 10)
+location_score,rating_review,Booking (optional),optional,sql_extra_jsonb,false,Điểm vị trí (nếu có nguồn bổ sung),Điểm số (thang 10)
+wifi_score,rating_review,Booking (optional),optional,sql_extra_jsonb,false,Điểm Wi-Fi (nếu có nguồn bổ sung),Điểm số (thang 10)
+staff_score,rating_review,Booking (optional),optional,sql_extra_jsonb,false,Điểm nhân viên (nếu có nguồn bổ sung),Điểm số (thang 10)
+customer_review_summary_vi,rating_review,Derived / LLM,optional,sql_extra_jsonb,optional_display,Tóm tắt tiếng Việt ngắn từ đánh giá gốc (có thể lược bỏ ở Vector DB vì đã join được từ SQL qua hotel_id),Văn bản tiếng Việt
+mentions_quiet,us31_signals,Derived (LiteAPI),core,sql_core,false,Số đánh giá gốc nhắc đến sự yên tĩnh (song ngữ Việt/Anh; 0 = chưa đủ thông tin),Số nguyên
+mentions_noise,us31_signals,Derived (LiteAPI),core,sql_core,false,Số đánh giá gốc nhắc đến tiếng ồn (song ngữ Việt/Anh; 0 = chưa đủ thông tin),Số nguyên
+mentions_wifi,us31_signals,Derived (LiteAPI),core,sql_core,false,Số đánh giá gốc nhắc đến Wi-Fi / internet (song ngữ Việt/Anh; 0 = chưa đủ thông tin),Số nguyên
+mentions_smell,us31_signals,Derived (LiteAPI),core,sql_core,false,Số đánh giá gốc nhắc đến mùi / ẩm mốc (song ngữ Việt/Anh; 0 = chưa đủ thông tin),Số nguyên
+checkin_time,policies_amenities,Booking / Detail API,optional,sql_extra_jsonb,false,Giờ nhận phòng tiêu chuẩn,Giờ địa phương (ví dụ 14:00)
+checkout_time,policies_amenities,Booking / Detail API,optional,sql_extra_jsonb,false,Giờ trả phòng tiêu chuẩn,Giờ địa phương (ví dụ 12:00)
+children_policy,policies_amenities,Booking / Detail API,optional,sql_extra_jsonb,false,Chính sách trẻ em và giường phụ,Văn bản
+pets_policy,policies_amenities,Booking / Detail API,optional,sql_extra_jsonb,false,Chính sách vật nuôi,Văn bản
+facilities,policies_amenities,LiteAPI / Booking,optional,sql_extra_jsonb,false,Danh sách tiện nghi chính của cơ sở (chuẩn hóa tiếng Việt hoặc mã tiện ích),Văn bản phân tách bằng dấu chấm phẩy
+osm_poi_500m_count,osm_context,OpenStreetMap,core,sql_core,true,Số địa điểm ăn uống (restaurant/cafe/fast_food/bar) trong bán kính 500m,Số nguyên
+osm_attribution,osm_context,OpenStreetMap,core,sql_core,false,Dòng ghi công bắt buộc khi sử dụng dữ liệu bản đồ OpenStreetMap,© OpenStreetMap contributors (ODbL)
+booking_source_url,provenance,Booking (optional),optional,sql_extra_jsonb,false,Liên kết trang Booking.com để đối chiếu tay khi cần,URL
+fetched_at,provenance,Pipeline,core,sql_core,false,Thời điểm thu thập dữ liệu gốc (UTC),ISO 8601 (YYYY-MM-DDTHH:MM:SS+00:00)
+data_quality_note,provenance,Pipeline,core,sql_core,false,Ghi chú minh bạch về nguồn sandbox; điều kiện lọc mẫu; giới hạn và bước làm sạch đã áp dụng,Văn bản

@@ -10,6 +10,7 @@ Repo đang ở giai đoạn đặc tả sản phẩm. Cách phân chia tài li�
 | [playbooks/](playbooks/README.md) | Các bước thực hiện và rà soát thay đổi |
 | [evals/](evals/README.md) | Đầu vào giả lập, kết quả mong đợi và cách chấm |
 | [sources/](sources/README.md) | Xuất xứ tài liệu và công cụ kiểm tra |
-| [assets/](assets/README.md) | Hình minh họa dùng trong tài liệu |
 
-Ví dụ, khi thay đổi cách cộng phụ phí, cập nhật [US 2.1](docs/comparison/README.md), sau đó đối chiếu với [tình huống so sánh giá](evals/comparison.md). Chỉ sửa phần giới thiệu nếu thay đổi ảnh hưởng đến những gì khách có thể làm.
+Khi có hình minh họa, đặt ảnh trong `assets/`, dùng đường dẫn tương đối và ghi nguồn nếu ảnh do bên khác cung cấp.
+
+Ví dụ, khi thay đổi cách cộng phụ phí, cập nhật [US 2.1](docs/comparison/README.md), sau đó đối chiếu với [tình huống so sánh giá](evals/README.md). Chỉ sửa phần giới thiệu nếu thay đổi ảnh hưởng đến những gì khách có thể làm.

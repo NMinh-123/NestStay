@@ -1,3 +1,3 @@
 # Biên tập đặc tả
 
-Giữ mã US theo đề xuất gốc. Cập nhật mục lục khi thêm nhóm. Tách tiêu chí do nhóm phát triển đề xuất khỏi yêu cầu trích từ nguồn.
+Đánh số US theo từng nhóm chức năng. Cập nhật [mục lục](README.md) khi thay đổi phạm vi hoặc mã US. Chỉ ghi mã hiện tại trong mục lục. Tách tiêu chí nghiệm thu do nhóm đề xuất khỏi yêu cầu trích từ nguồn.

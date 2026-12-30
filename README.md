@@ -1,14 +1,14 @@
 ﻿# NestStay
 
-NestStay là dự án trợ lý AI giúp khách tìm nơi lưu trú theo thời gian thực, so sánh các nơi lưu trú dựa trên yêu cầu của người dùng, cung cấp các thông tin về nơi lưu trú một cách chân thực và chính xác. 
-
-> **Trạng thái dự án** — Repo hiện có tài liệu đề xuất và chưa có mã nguồn ứng dụng. Các chức năng dưới đây là phạm vi dự kiến theo Phương án 1.
+NestStay là dự án trợ lý AI giúp khách tìm và so sánh nơi lưu trú, kiểm tra đánh giá, chuẩn bị nhận phòng và lên lịch trình quanh nơi ở. Dự án đang ở giai đoạn đặc tả. Các ví dụ dưới đây minh họa tính năng dự kiến.
 
 ## Tài liệu dự án
 
 | Bạn muốn tìm hiểu | Bắt đầu từ |
 | --- | --- |
-| Phạm vi và tiêu chí nghiệm thu của 9 yêu cầu | [Đặc tả sản phẩm](docs/README.md) |
+| Mục tiêu, phạm vi và cách đo giá trị cho khách | [Yêu cầu nghiệp vụ (BRD)](docs/BRD.md) |
+| Hành vi phần mềm, dữ liệu và cách kiểm thử | [Đặc tả phần mềm (SRS)](docs/SRS.md) |
+| Phạm vi và tiêu chí nghiệm thu của 11 yêu cầu | [Đặc tả sản phẩm](docs/README.md) |
 | Cách tổ chức repo và hướng dẫn cho AI | [Cấu trúc repo](ARCHITECTURE.md) · [AGENTS.md](AGENTS.md) |
 | Cách phát triển và kiểm tra một tính năng | [Quy trình](playbooks/README.md) · [Tình huống đánh giá](evals/README.md) |
 | Đề xuất ban đầu và tài liệu tham khảo | [Danh mục nguồn](sources/README.md) |
@@ -36,6 +36,8 @@ NestStay dự kiến đặt các lựa chọn vào cùng một bảng để khá
 
 Để tính khoản tiết kiệm, trợ lý sẽ tra lại giá cho từng phương án và so sánh với tổng chi phí của lịch ban đầu.
 
+Giá thu thập trước có thể đã cũ và chỉ dùng để so sánh nhanh. Khi khách muốn đặt phòng, trợ lý dự kiến kiểm tra lại giá theo thời gian thực và dừng trước khi thanh toán. Khách cần xác nhận từng bước khi chốt giá, đặt phòng và thanh toán.
+
 ### 3. Kiểm chứng thông tin qua đánh giá của khách
 
 NestStay dự kiến dùng RAG (kết hợp truy xuất dữ liệu và tạo câu trả lời) để tìm và trích dẫn những đánh giá liên quan đến câu hỏi cụ thể, chẳng hạn phòng có cách âm tốt hay Wi-Fi có ổn định không.
@@ -49,6 +51,8 @@ Trợ lý phân biệt hai nguồn thông tin khi giải đáp thắc mắc củ
 - **Quy định lưu trú** gồm giấy tờ và thủ tục áp dụng cho từng trường hợp, chẳng hạn khách Việt Nam, khách nước ngoài hoặc trẻ em chưa có thẻ căn cước đi cùng người thân.
 - **Chính sách của từng cơ sở** gồm giờ nhận và trả phòng, điều kiện nhận phòng sớm, phụ thu trẻ em và quy định về thú cưng.
 
-## Hướng mở rộng cho cơ sở lưu trú
+### 5. Lên lịch trình và gợi ý trải nghiệm quanh nơi lưu trú
 
-NestStay có thể được phát triển thêm thành lễ tân ảo để trả lời tin nhắn về phòng, hướng dẫn khách đến nơi ở và trích xuất thông tin đặt phòng từ cuộc trò chuyện cho nhân viên tiếp nhận.
+> Nhà tôi có người lớn tuổi, ở khách sạn A hai ngày một đêm. Trong bán kính 3 km có chỗ nào ăn ngon và tham quan nhẹ nhàng không?
+
+NestStay dự kiến gợi ý quán ăn và điểm tham quan theo từng buổi, xen kẽ thời gian nghỉ. Trợ lý lấy nơi lưu trú làm mốc và phân biệt khoảng cách theo bán kính với quãng đường thực tế.

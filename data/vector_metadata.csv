@@ -1,0 +1,16 @@
+field,role,data_type,index_type,source_field,meaning,example
+hotel_id,join_key,string,keyword,liteapi_hotel_id,Khóa nối ngược về bảng SQL hotels để lấy thông tin chi tiết khi hiển thị,lp2157ea
+district,pre_filter,string,keyword,district,Quận/khu vực tại Hà Nội để lọc vị trí trước khi tìm kiếm ngữ nghĩa,Hoàn Kiếm
+type,pre_filter,string,keyword,type,Loại hình lưu trú để lọc theo nhu cầu (Khách sạn / Homestay / Nhà nghỉ),Homestay / Căn hộ
+stars,pre_filter,integer,range,stars,Hạng sao (0–5) để lọc phân khúc lưu trú,3
+price_min_all_in,pre_filter,integer,range,price_min_all_in_per_night,Giá thấp nhất mỗi đêm (VND; đã cộng phí included=false) để lọc ngân sách US 1.1,850000
+refundable,pre_filter,string,keyword,price_refundable,Chính sách hoàn/hủy phòng của mức giá thấp nhất (RFN hoặc NRFN),RFN
+osm_poi_500m_count,pre_filter,integer,range,osm_poi_500m_count,Số địa điểm ăn uống OSM trong bán kính 500m để lọc khu vực tiện ăn uống,18
+review_score,quality_filter,float,range,review.averageScore,Điểm đánh giá của chính đoạn review được embed (thang 10),8.5
+review_date,tracing_filter,string,range,review.date,Ngày viết đánh giá (YYYY-MM-DD) để ưu tiên nhận xét gần đây,2026-11-18
+source,tracing,string,keyword,pipeline_source,Truy vết nguồn và môi trường dữ liệu (sandbox/production),liteapi_sandbox
+name,display_optional,string,none,name,Tên nơi lưu trú để hiển thị (có thể lược bỏ vì join từ SQL),Hanoi Hotel
+address,display_optional,string,none,address,Địa chỉ cơ sở lưu trú (có thể lược bỏ vì join từ SQL),D8 Giảng Võ; Hà Nội
+customer_review_summary_vi,display_optional,string,none,customer_review_summary_vi,Tóm tắt nhận xét tiếng Việt (có thể lược bỏ vì join từ SQL),Khách khen phòng sạch và vị trí thuận tiện.
+price_stay_dates,display_optional,string,none,price_stay_dates,Khoảng ngày lưu trú tra giá (có thể lược bỏ vì join từ SQL),2027-01-28 đến 2027-01-30
+price_occupancy,display_optional,string,none,price_occupancy,Cấu hình số khách/phòng tra giá (có thể lược bỏ vì join từ SQL),2 người lớn; 0 trẻ em; 1 phòng
